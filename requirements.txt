@@ -1,0 +1,36 @@
+# Web and API
+fastapi
+uvicorn
+streamlit
+
+# LangChain and RAG
+langchain
+langchain-community
+langchain-core
+langchain-huggingface
+
+# Embeddings and Vector Store
+sentence-transformers
+faiss-cpu
+
+# Document Loaders
+pypdf
+python-docx
+python-pptx
+markdown
+beautifulsoup4
+
+# Monitoring and Utils
+watchdog
+psutil
+
+# Graph and NLP
+networkx
+spacy
+# We'll need en_core_web_sm, which we can install after requirements
+
+# Database
+SQLAlchemy
+
+# Data parsing
+pydantic
