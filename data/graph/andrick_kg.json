@@ -1,0 +1,327 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "andrick_ai_overview.md",
+      "type": "document",
+      "category": "Document",
+      "id": "data\\indexed_folders\\andrick_ai_overview.md"
+    },
+    {
+      "label": "Andrick AI - Personal",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "andrick ai - personal"
+    },
+    {
+      "label": "Andrick AI",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "andrick ai"
+    },
+    {
+      "label": "Andrick",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "andrick"
+    },
+    {
+      "label": "Retrieval-Augmented Generation (RAG",
+      "type": "entity",
+      "category": "ORG",
+      "id": "retrieval-augmented generation (rag"
+    },
+    {
+      "label": "Large Language Models",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "large language models"
+    },
+    {
+      "label": "LangChain & Ollama Integration*",
+      "type": "entity",
+      "category": "ORG",
+      "id": "langchain & ollama integration*"
+    },
+    {
+      "label": "Ollama",
+      "type": "entity",
+      "category": "ORG",
+      "id": "ollama"
+    },
+    {
+      "label": "Qwen 2.5",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "qwen 2.5"
+    },
+    {
+      "label": "qwen2.5:3b",
+      "type": "entity",
+      "category": "ORG",
+      "id": "qwen2.5:3b"
+    },
+    {
+      "label": "BAAI",
+      "type": "entity",
+      "category": "ORG",
+      "id": "baai"
+    },
+    {
+      "label": "HuggingFace",
+      "type": "entity",
+      "category": "ORG",
+      "id": "huggingface"
+    },
+    {
+      "label": "SpaCy",
+      "type": "entity",
+      "category": "PERSON",
+      "id": "spacy"
+    },
+    {
+      "label": "Document Management",
+      "type": "entity",
+      "category": "ORG",
+      "id": "document management"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "andrick ai - personal"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "andrick ai"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "andrick"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "retrieval-augmented generation (rag"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "large language models"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "langchain & ollama integration*"
+    },
+    {
+      "relation": "mentions",
+      "weight": 6,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "ollama"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "qwen 2.5"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "qwen2.5:3b"
+    },
+    {
+      "relation": "mentions",
+      "weight": 6,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "baai"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "huggingface"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "spacy"
+    },
+    {
+      "relation": "mentions",
+      "weight": 3,
+      "source": "data\\indexed_folders\\andrick_ai_overview.md",
+      "target": "document management"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai - personal",
+      "target": "andrick ai"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai - personal",
+      "target": "andrick"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai - personal",
+      "target": "retrieval-augmented generation (rag"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai - personal",
+      "target": "large language models"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai",
+      "target": "andrick"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai",
+      "target": "retrieval-augmented generation (rag"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick ai",
+      "target": "large language models"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick",
+      "target": "retrieval-augmented generation (rag"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "andrick",
+      "target": "large language models"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "retrieval-augmented generation (rag",
+      "target": "large language models"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "langchain & ollama integration*",
+      "target": "ollama"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "langchain & ollama integration*",
+      "target": "qwen 2.5"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "langchain & ollama integration*",
+      "target": "qwen2.5:3b"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "langchain & ollama integration*",
+      "target": "baai"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "langchain & ollama integration*",
+      "target": "huggingface"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "ollama",
+      "target": "qwen 2.5"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "ollama",
+      "target": "qwen2.5:3b"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 6,
+      "source": "ollama",
+      "target": "baai"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "ollama",
+      "target": "huggingface"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "qwen 2.5",
+      "target": "qwen2.5:3b"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "qwen 2.5",
+      "target": "baai"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "qwen 2.5",
+      "target": "huggingface"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "qwen2.5:3b",
+      "target": "baai"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "qwen2.5:3b",
+      "target": "huggingface"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "baai",
+      "target": "huggingface"
+    },
+    {
+      "relation": "co_occurs",
+      "weight": 3,
+      "source": "spacy",
+      "target": "document management"
+    }
+  ]
+}

@@ -1,11 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException
+import os
+import shutil
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from typing import Optional
 from sqlalchemy.orm import Session
 from backend.core.llm import get_llm
 from backend.memory.database import get_db
-from backend.memory.models import Conversation, Message
+from backend.memory.models import Conversation, Message, DocumentMeta
 from backend.rag.document_processor import DocumentProcessor
+from backend.graph.graph_engine import KnowledgeGraphEngine
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage
 
@@ -79,3 +82,39 @@ async def chat_endpoint(request: ChatRequest, db: Session = Depends(get_db)):
         return {"response": response.content, "conversation_id": conv.id}
     except Exception as e:
         return {"response": f"Error from LLM: {str(e)}"}
+
+@router.get("/graph")
+def get_graph():
+    try:
+        kg = KnowledgeGraphEngine()
+        return kg.get_graph_data()
+    except Exception as e:
+        return {"nodes": [], "edges": [], "error": str(e)}
+
+@router.get("/documents")
+def get_documents(db: Session = Depends(get_db)):
+    docs = db.query(DocumentMeta).all()
+    return [
+        {
+            "id": d.id,
+            "filepath": d.filepath,
+            "filename": os.path.basename(d.filepath),
+            "doc_type": d.doc_type,
+            "last_modified": d.last_modified
+        }
+        for d in docs
+    ]
+
+@router.post("/documents/upload")
+async def upload_document(file: UploadFile = File(...)):
+    try:
+        upload_dir = os.path.join(os.getcwd(), "data", "indexed_folders")
+        os.makedirs(upload_dir, exist_ok=True)
+        file_path = os.path.join(upload_dir, file.filename)
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        doc_processor.process_and_index(file_path)
+        return {"status": "success", "filename": file.filename, "filepath": file_path}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

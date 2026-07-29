@@ -67,4 +67,43 @@ class DocumentProcessor:
         os.makedirs(self.vector_store_path, exist_ok=True)
         self.vector_store.save_local(self.vector_store_path)
         
+        # Extract entities and update Knowledge Graph
+        try:
+            from backend.graph.graph_engine import KnowledgeGraphEngine
+            kg_engine = KnowledgeGraphEngine()
+            chunk_texts = [c.page_content for c in chunks]
+            kg_engine.extract_and_add(file_path, chunk_texts)
+        except Exception as e:
+            print(f"[DocumentProcessor] Warning during KG extraction: {e}")
+        
+        # Record in SQLite DocumentMeta
+        try:
+            import time
+            import hashlib
+            from backend.memory.database import SessionLocal
+            from backend.memory.models import DocumentMeta
+            
+            ext = os.path.splitext(file_path)[1].lower()
+            hasher = hashlib.md5()
+            with open(file_path, 'rb') as f:
+                hasher.update(f.read())
+            file_hash = hasher.hexdigest()
+            
+            with SessionLocal() as db:
+                doc_meta = db.query(DocumentMeta).filter(DocumentMeta.filepath == file_path).first()
+                if doc_meta:
+                    doc_meta.file_hash = file_hash
+                    doc_meta.last_modified = time.time()
+                else:
+                    new_doc = DocumentMeta(
+                        filepath=file_path,
+                        file_hash=file_hash,
+                        last_modified=time.time(),
+                        doc_type=ext
+                    )
+                    db.add(new_doc)
+                db.commit()
+        except Exception as e:
+            print(f"[DocumentProcessor] Warning recording DocumentMeta: {e}")
+        
         return len(chunks)

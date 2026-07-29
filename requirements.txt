@@ -8,6 +8,8 @@ langchain
 langchain-community
 langchain-core
 langchain-huggingface
+langchain-ollama
+langchain-text-splitters
 
 # Embeddings and Vector Store
 sentence-transformers
